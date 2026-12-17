@@ -1,12 +1,19 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
+// Link previews (iMessage, Slack, LinkedIn...) need full addresses, so image
+// paths below are resolved against the live www site.
+const previewImage = { url: "/og-image-mk-logo.png", width: 1200, height: 630, alt: "MK logo" };
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.maxbkelly.com"),
   title: "Maximilian Kelly",
   icons: {
-    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }, { url: "/favicon.ico", sizes: "48x48" }],
-    apple: "/apple-touch-icon.png",
+    icon: [{ url: "/favicon-mk-logo.svg", type: "image/svg+xml" }, { url: "/favicon-mk-logo.ico", sizes: "16x16 32x32 48x48" }],
+    apple: "/apple-touch-icon-mk-logo.png",
   },
+  openGraph: { title: "Maximilian Kelly", siteName: "Maximilian Kelly", url: "/", type: "website", images: [previewImage] },
+  twitter: { card: "summary_large_image", title: "Maximilian Kelly", images: [previewImage.url] },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
