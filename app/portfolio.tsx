@@ -34,6 +34,16 @@ function trackProjectEvent(name: "Thumbnail clicked" | "Video played", project: 
   } catch { /* Analytics must never break the site. */ }
 }
 
+// Max's MK logo (from ref/MK_Logo White.svg), drawn in the surrounding text
+// color so it's light in the header and dark on the About section.
+function LogoMark({ className }: { className: string }) {
+  return (
+    <svg className={className} viewBox="0 0 307.1 246.9" fill="currentColor" aria-hidden="true">
+      <path d="M304.2,229.7l-96.3-96.2c-3.9-3.9-10.2-3.9-14.1,0l-21,21c-4.5,4.5-12.1,1.3-12.1-5h0c0-1.9.7-3.7,2.1-5.1l95.4-95.4c1.9-1.9,2.9-4.4,2.9-7.1h0c0-8.9-10.8-13.4-17.1-7.1l-66.2,66.2c-6.3,6.3-17.1,1.8-17.1-7.1V10.1c0-9-10.8-13.5-17.1-7.1l-60.3,60.2c-1.9,1.9-3,4.5-3,7.1v31.8c0,9-10.8,13.4-17.1,7.1l-40.2-40.1c-1.9-1.9-4.4-2.9-7.1-2.9h-5.9C4.5,66.2,0,70.7,0,76.2v160.7c0,5.6,4.5,10,10,10h0c5.6,0,10.1-4.4,10.1-10v-66.2c0-8.9,10.8-13.4,17.1-7.1l26.1,26.1c6.4,6.3,17.2,1.8,17.2-7.1v-32c0-2.7,1-5.3,2.9-7.1l40.1-40.1c6.3-6.3,17.1-1.9,17.1,7.1v126.4c0,5.6,4.5,10,10,10h0c5.6,0,10.1-4.4,10.1-10v-46.1c0-8.9,10.8-13.4,17.1-7.1l2.9,2.9,57.4,57.3c1.9,1.9,4.4,3,7.1,3h51.9C306,246.9,310.5,236.1,304.2,229.7Z" />
+    </svg>
+  );
+}
+
 const FULLSCREEN_ICON = (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" aria-hidden="true">
     <path d="M3 7V3h4" /><path d="M21 7V3h-4" /><path d="M3 17v4h4" /><path d="M21 17v4h-4" />
@@ -1025,7 +1035,7 @@ export default function Portfolio({ initialContent, initialIsMobile }: { initial
   return (
     <main>
       <header className="topbar">
-        <button className="wordmark" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>{content.siteTitle}</button>
+        <button className="wordmark" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}><LogoMark className="wordmark-logo" />{content.siteTitle}</button>
         <nav aria-label="Main navigation">
           {contentReady && content.sections.map((section) => <button key={section.id} onClick={() => choose(section.id)}>{section.title}</button>)}
           <button onClick={() => document.querySelector("#about")?.scrollIntoView({ behavior: "smooth" })}>ABOUT</button>
@@ -1139,6 +1149,7 @@ export default function Portfolio({ initialContent, initialIsMobile }: { initial
             ))}
           </div>
         </div>
+        <LogoMark className="about-signoff" />
       </section>
 
       {current && (
